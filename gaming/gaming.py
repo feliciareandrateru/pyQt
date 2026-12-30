@@ -175,37 +175,6 @@ key_pressed = False
 
 running = True
 
-while running:
-    screen.fill((255, 255, 255))  # Clear the screen with white color
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        
-        if state == "start":
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                if draw_button().collidepoint(event.pos):
-                    fade_to(street)
-                    state = "street"
-                    state_start_time = pygame.time.get_ticks()
-
-        elif state == "street":
-            if not pygame.mixer.get_busy():
-                fade_to(girl_character)
-                state = "girl"
-                state_start_time = pygame.time.get_ticks()
-
-        elif state == "girl":
-            if event.type == pygame.KEYDOWN and not key_pressed:
-                key_pressed = Tru
-
-
-
-
-            
-
-
-
-
 def draw():
     window.blit(background, (0, 0))  # Display the first scene
     #window.blit(forest_animal, (0, 0))  # Display the forest background
@@ -221,12 +190,32 @@ while True:
         if event.type == pygame.QUIT: #player press x in window or device close the window
             pygame.quit()
             exit()
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
 
-    keys = pygame.key.get_pressed() #get key pressed
-    if keys[pygame.K_LEFT]: #if key left pressed
-        player_sprite.rect.x -= 5 #move player left
-    if keys[pygame.K_RIGHT]: #if key right pressed
-        player_sprite.rect.x += 5 #move player right
+            elif state == "start":
+                if event.type == pygame.MOUSEBUTTONDOWN and draw_button().collidepoint(event.pos):
+                    fade_to(street)
+                    state = "street"
+
+            elif state == "street":
+                if event.type == pygame.MOUSEBUTTONDOWN and draw_button().collidepoint(event.pos):
+                    fade_to(girl)
+                    state = "girl"
+
+            elif state == "girl":
+                if event.type == pygame.KEYDOWN and not key_pressed:
+                    key_pressed = True
+
+        if state != "start":
+            keys = pygame.key.get_pressed()
+            dx = 0
+            if keys[pygame.K_LEFT]:
+                dx -= 5
+            if keys[pygame.K_RIGHT]:
+                dx += 5
+            player.update(dx)
 
     draw()
     draw_button()
