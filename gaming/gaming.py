@@ -31,12 +31,12 @@ def load_fullscreen(path):
 
 #background_image = pygame.transform.scale(pygame.image.load("gaming/images/park.jpeg"), (WIDTH, HEIGHT))  # Load the background image   
 background = load_fullscreen("gaming/images/park.jpeg")  # Load the background image
-forest_animal = load_fullscreen("images/forest_animal.png.jpeg")  # Load the forest background
+forest_animal = load_fullscreen("gaming/images/forest_animal.png.jpeg")  # Load the forest background
 street_afternoon = load_fullscreen("gaming/images/afternoon_street.png.jpeg")  # Load the street afternoon background
-girl = load_fullscreen("gaming/images/girl.png")  # Load the girl image
-afternoon_street = load_fullscreen("gaming/images/afternoonstreet.png.jpeg")  # Load the afternoon street background
+girl = load_fullscreen("gaming/images/girl.png.jpeg")
+afternoon_street = load_fullscreen("gaming/images/streetafternoon.png.jpeg")  # Load the afternoon street background
 street = load_fullscreen("gaming/images/street.png.jpeg")  # Load the street background
-final_background = load_fullscreen("gaming/images/final_background.png")  # Load the final background
+final_background = load_fullscreen("gaming/images/final_piece.png.jpeg")
 
 def load_character(path, height):
     img = pygame.image.load(BASE_DIR / path).convert_alpha()
@@ -44,9 +44,7 @@ def load_character(path, height):
     return pygame.transform.scale(img, (width, height))
 
 fairy = load_character("gaming/images/fairy_Godmother.png", 700)  # Load the fairy character image
-girl_character = load_character("images/The_girl.png", 150)  # Load the girl character image
-
-
+girl_character = load_character("gaming/images/The_girl.png", 150)  # Load the girl character image
 
 def draw_text_box(text):
 
@@ -103,18 +101,18 @@ def draw_text_box(text):
 
         y += font.get_height() + 5
     
-class player(pygame.sprite.Sprite):
+class Player(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__()
         self.sprites = []
-        self.sprites.append(pygame.image.load(BASE_DIR / "images/robot_walk_01.png").convert_alpha())
-        self.sprites.append(pygame.image.load(BASE_DIR / "images/robot_walk_02.png").convert_alpha())
-        self.sprites.append(pygame.image.load(BASE_DIR / "images/robot_walk_03.png").convert_alpha())
-        self.sprites.append(pygame.image.load(BASE_DIR / "images/robot_walk_04.png").convert_alpha())
-        self.sprites.append(pygame.image.load(BASE_DIR / "images/robot_walk_05.png").convert_alpha())
-        self.sprites.append(pygame.image.load(BASE_DIR / "images/robot_walk_06.png").convert_alpha())
-        self.sprites.append(pygame.image.load(BASE_DIR / "images/robot_walk_07.png").convert_alpha())
-        self.sprites.append(pygame.image.load(BASE_DIR / "images/robot_walk_08.png").convert_alpha())
+        self.sprites.append(pygame.image.load(BASE_DIR / "gaming/images/robot_walk_01.png").convert_alpha())
+        self.sprites.append(pygame.image.load(BASE_DIR / "gaming/images/robot_walk_02.png").convert_alpha())
+        self.sprites.append(pygame.image.load(BASE_DIR / "gaming/images/robot_walk_03.png").convert_alpha())
+        self.sprites.append(pygame.image.load(BASE_DIR / "gaming/images/robot_walk_04.png").convert_alpha())
+        self.sprites.append(pygame.image.load(BASE_DIR / "gaming/images/robot_walk_05.png").convert_alpha())
+        self.sprites.append(pygame.image.load(BASE_DIR / "gaming/images/robot_walk_06.png").convert_alpha())
+        self.sprites.append(pygame.image.load(BASE_DIR / "gaming/images/robot_walk_07.png").convert_alpha())
+        self.sprites.append(pygame.image.load(BASE_DIR / "gaming/images/robot_walk_08.png").convert_alpha())
         self.current_sprite = 0
         self.image = self.sprites[self.current_sprite]
 
@@ -131,17 +129,17 @@ def load_image(image_name, scale=None):
     return img
 
 player_walk_images = [
-    load_image("images/robot_walk_01.png", (player_walk_width, player_walk_height)),
-    load_image("images/robot_walk_02.png", (player_walk_width, player_walk_height)),
-    load_image("images/robot_walk_03.png", (player_walk_width, player_walk_height)),        
-    load_image("images/robot_walk_04.png", (player_walk_width, player_walk_height)),
-    load_image("images/robot_walk_05.png", (player_walk_width, player_walk_height)),
-    load_image("images/robot_walk_06.png", (player_walk_width, player_walk_height)),
-    load_image("images/robot_walk_07.png", (player_walk_width, player_walk_height)),
-    load_image("images/robot_walk_08.png", (player_walk_width, player_walk_height)),
+    load_image("gaming/images/robot_walk_01.png", (player_walk_width, player_walk_height)),
+    load_image("gaming/images/robot_walk_02.png", (player_walk_width, player_walk_height)),
+    load_image("gaming/images/robot_walk_03.png", (player_walk_width, player_walk_height)),        
+    load_image("gaming/images/robot_walk_04.png", (player_walk_width, player_walk_height)),
+    load_image("gaming/images/robot_walk_05.png", (player_walk_width, player_walk_height)),
+    load_image("gaming/images/robot_walk_06.png", (player_walk_width, player_walk_height)),
+    load_image("gaming/images/robot_walk_07.png", (player_walk_width, player_walk_height)),
+    load_image("gaming/images/robot_walk_08.png", (player_walk_width, player_walk_height)),
 ]
 
-player = player()  # Create an instance of the player sprite
+player = Player()  # Create an instance of the player sprite
 
 def fade_to(scene):
     fade_surface = pygame.Surface((WIDTH, HEIGHT))
@@ -220,7 +218,7 @@ while True:
     draw()
     draw_button()
     draw_text_box("knock knock!") #draw text on the window
-    player_sprite = player()  # Create an instance of the player sprite
-    player_sprite.update()  # Update the player sprite animation
+    player_sprite = player()
+    player_sprite.update() # Update the player sprite animation
     pygame.display.update() #update the display
     clock.tick(60)  # Limit the frame rate to 60 FPS
